@@ -128,6 +128,8 @@ def test_the_next_tick_after_a_failure_proposes_as_usual(tmp_path, monkeypatch):
 @pytest.mark.parametrize("stdout", [
     json.dumps(dict(RESULT, is_error=True, result="Invalid API key · Please run /login")),
     json.dumps(VERBOSE[:-1] + [dict(RESULT, is_error=True, result="Please run /login")]),
+    json.dumps(dict(RESULT, is_error=True,
+                    result="OAuth session expired and could not be refreshed")),
 ])
 def test_an_error_result_is_no_reply_and_pauses_a_signed_out_host(monkeypatch, tmp_path, stdout):
     monkeypatch.setenv("TOKENECONOMIZER_HOME", str(tmp_path))
