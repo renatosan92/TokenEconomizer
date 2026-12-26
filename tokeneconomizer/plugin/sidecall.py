@@ -85,8 +85,10 @@ def _env():
 
 
 # What a CLI says when it is not signed in -- Copilot's "To authenticate, ... run the '/login'
-# command" under BYOK, Claude Code's "Please run /login".
-_SIGNED_OUT_RE = re.compile(r"To authenticate|/login\b|\b[Nn]ot (?:logged|signed) in")
+# command" under BYOK, Claude Code's "Please run /login" and, once its saved login has lapsed,
+# "OAuth session expired and could not be refreshed".
+_SIGNED_OUT_RE = re.compile(r"To authenticate|/login\b|\b[Nn]ot (?:logged|signed) in"
+                            r"|OAuth session expired")
 
 
 def _log(text):
